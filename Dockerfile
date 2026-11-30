@@ -4,11 +4,14 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     DATA_DIR=/data
 
+# Debian package updates that are newer than the base image
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 RUN useradd --uid 1000 --create-home busyhumans && mkdir /data && chown busyhumans /data
 
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN pip install --no-cache-dir uv && uv export --no-dev --no-hashes --no-emit-project -o requirements.txt \
+RUN pip install --no-cache-dir --upgrade pip uv && uv export --no-dev --no-hashes --no-emit-project -o requirements.txt \
     && pip install --no-cache-dir -r requirements.txt && pip uninstall -y uv
 
 COPY manage.py ./
