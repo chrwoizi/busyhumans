@@ -23,7 +23,7 @@ clone:
 
 steps:
   - name: test
-    image: python:3.15.2-slim-trixie
+    image: python:3.15.3-slim-trixie
     pull: true
     commands:
       - pip install --no-cache-dir uv
